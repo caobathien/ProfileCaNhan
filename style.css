@@ -1,0 +1,384 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* Nền sao */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.script-tutorials.com/demos/360/images/stars.png') repeat;
+  animation: animateStars 100s linear infinite;
+  z-index: -1;
+}
+
+@keyframes animateStars {
+  from { background-position: 0 0; }
+  to { background-position: -10000px 5000px; }
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 50px auto;
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background: rgba(20, 20, 40, 0.85);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+/* Cột trái */
+.left {
+  flex: 2;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+/* Hiệu ứng phát sáng cho tên */
+.glow-text {
+  font-size: 42px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #00e0ff, 0 0 20px #00e0ff, 0 0 30px #0099ff;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px #00e0ff, 0 0 10px #00e0ff, 0 0 15px #0099ff;
+  }
+  to {
+    text-shadow: 0 0 15px #00e0ff, 0 0 30px #00ccff, 0 0 45px #0077cc;
+  }
+}
+
+/* Hiệu ứng gõ chữ */
+.typing-text {
+  display: inline-block;
+  border-right: 2px solid #00e0ff;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 4s steps(15) infinite, blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  0% { width: 0 }
+  40% { width: 15ch }  /* hiện đủ chữ */
+  60% { width: 15ch }
+  100% { width: 0 }   /* thu hồi chữ */
+}
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: #00e0ff }
+}
+
+/* Fade-in cho tags */
+.fade-in span {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+.fade-in span:nth-child(1) { animation-delay: 0.3s; }
+.fade-in span:nth-child(2) { animation-delay: 0.6s; }
+.fade-in span:nth-child(3) { animation-delay: 0.9s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* Note trượt lên */
+.slide-up {
+  opacity: 0;
+  animation: slideUp 1.5s forwards;
+  animation-delay: 1.2s;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Button nhịp tim */
+.pulse-btn {
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,224,255,0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(0,224,255,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,224,255,0); }
+}
+
+/* Info box zoom-in */
+.zoom-in {
+  opacity: 0;
+  animation: zoomIn 1.2s forwards;
+  animation-delay: 1.8s;
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.tags {
+  margin: 15px 0;
+}
+
+.tags span {
+  display: inline-block;
+  background: #00aaff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin: 5px 5px 0 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.note {
+  margin: 15px 0;
+  font-size: 15px;
+  color: #eee;
+  line-height: 1.5;
+}
+
+.connect-btn {
+  background: linear-gradient(135deg, #00ffcc, #0099ff);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+  font-weight: bold;
+}
+.connect-btn:hover {
+  background: linear-gradient(135deg, #00cc99, #0077cc);
+  transform: scale(1.05);
+}
+
+.info-box {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+/* Cột phải */
+.right {
+  flex: 1;
+  text-align: center;
+}
+
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 4px solid #00aaff;
+  margin-bottom: 15px;
+  box-shadow: 0 0 20px #00aaff;
+  object-fit: cover;
+  transition: 0.4s;
+}
+.avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00e0ff;
+}
+
+.right h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.social-links {
+  list-style: none;
+}
+.social-links li {
+  margin: 12px 0;
+}
+.social-links a {
+  display: block;
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.social-links a:hover {
+  background: #00aaff;
+  box-shadow: 0 0 12px #00aaff;
+  transform: translateY(-2px);
+}
+
+/* Floating button */
+.floating-wrapper {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 999;
+}
+.floating-btn {
+  background: #ff0055;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 28px;
+  line-height: 60px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255,0,85,0.8);
+  transition: 0.3s;
+}
+.floating-btn:hover {
+  background: #cc0044;
+  transform: scale(1.1);
+}
+.floating-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0,0,0,0.75);
+  padding: 6px 12px;
+  border-radius: 8px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.3);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.floating-text::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(0,0,0,0.75);
+}
+
+/* Popup Overlay */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.popup-overlay.active { display: flex; }
+
+/* Popup Box */
+.popup {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.5);
+  transform: translateY(-30px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+.popup-overlay.active .popup {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.popup h2 {
+  margin-bottom: 20px;
+  color: #00e0ff;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 12px; right: 15px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  font-size: 20px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close-btn:hover {
+  background: #ff3366;
+}
+
+/* Form */
+#contactForm .form-group {
+  margin-bottom: 12px;
+}
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 15px;
+  transition: 0.3s;
+}
+#contactForm input:focus,
+#contactForm textarea:focus {
+  outline: none;
+  background: rgba(0,200,255,0.15);
+  box-shadow: 0 0 8px #00e0ff;
+}
+#contactForm textarea { resize: none; }
+::placeholder { color: #bbb; }
+
+/* Send Button */
+.send-btn {
+  background: linear-gradient(135deg, #00ffcc, #0099ff);
+  border: none;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  color: #fff;
+  font-size: 16px;
+}
+.send-btn:hover {
+  background: linear-gradient(135deg, #00cc99, #0077cc);
+  transform: translateY(-2px);
+}
+
+/* Cảm ơn */
+#thankMessage {
+  margin-top: 15px;
+  color: #00ffcc;
+  font-weight: 600;
+  font-size: 15px;
+}

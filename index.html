@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cao Bá Thiên - Profile</title>
+  <meta name="description" content="Profile cá nhân của Cao Bá Thiên - Lập trình viên FE & BE. Kết nối với tôi qua Facebook, Instagram, YouTube, TikTok hoặc gửi tin nhắn trực tiếp.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="container">
+    <!-- Cột trái -->
+    <div class="left">
+  <h1 class="glow-text">Cao Bá Thiên</h1>
+  <p><span class="typing-text">Lập Trình Viên</span></p>
+
+  <div class="tags fade-in">
+    <span>Kỹ Thuật Phần Mềm</span>
+    <span>Developer</span>
+    <span>Đam mê FE & BE</span>
+  </div>
+
+  <p class="note slide-up">
+    FE & BE.<br>
+    Ai muốn thiết kế Website, chạy quảng cáo, thiết kế phần mềm. ib mình nhé.
+  </p>
+
+  <button class="connect-btn pulse-btn">Kết nối</button>
+
+  <div class="info-box zoom-in">
+    <div><strong>Sinh Viên</strong></div>
+    <div><strong>Kỹ Thuật Phần Mềm</strong></div>
+  </div>
+</div>
+
+    <!-- Cột phải -->
+    <div class="right">
+      <img src="./img/3.jpg" alt="Avatar" class="avatar">
+
+      <h2>Kết nối với tôi</h2>
+      <ul class="social-links">
+        <li><a href="https://www.facebook.com/share/14NRPa1Nwzn/?mibextid=wwXIfr">📘 Facebook</a></li>
+        <li><a href="https://www.instagram.com/caoba.thien/?igsh=MW5lZGUwdjRpZ251YQ%3D%3D&utm_source=qr">📸 Instagram</a></li>
+        <li><a href="https://youtube.com/@caobathien.laptrinhvien?si=KI2DOHqShp4cAfk9">▶️ YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@cao.ba.thien.05?_t=ZS-8z01nf19Fl2&_r=1">🎵 TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Nút nổi + và chữ -->
+  <div class="floating-wrapper">
+    <div class="floating-text">Liên hệ</div>
+    <button class="floating-btn" id="floatingBtn">+</button>
+  </div>
+
+<!-- Popup -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <button class="close-btn" id="closePopup">&times;</button>
+    <h2>Liên hệ với tôi</h2>
+
+    <form action="https://formspree.io/f/xanbgwdw" method="POST" id="contactForm">
+      <div class="form-group">
+        <input type="text" name="name" id="name" placeholder="👤 Tên của bạn" required>
+      </div>
+      <div class="form-group">
+        <input type="email" name="email" id="email" placeholder="📧 Email của bạn" required>
+      </div>
+      <div class="form-group">
+        <textarea name="message" id="message" rows="4" placeholder="💬 Nội dung tin nhắn" required></textarea>
+      </div>
+      <button type="submit" class="send-btn">🚀 Gửi ngay</button>
+    </form>
+
+    <p id="thankMessage" style="display:none;"></p>
+  </div>
+</div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
